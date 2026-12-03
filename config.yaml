@@ -1,0 +1,31 @@
+app:
+  title: "RAG Retrieval Workbench"
+  sqlite_path: "data/workbench.db"
+  index_dir: "data/index"
+
+providers:
+  llm:
+    provider: "ollama"
+    model: "qwen2.5:0.5b"
+    base_url: "${OLLAMA_BASE_URL:-http://localhost:11434}"
+  embedding:
+    provider: "e5_local"
+    model: "intfloat/multilingual-e5-small"
+  vector_store:
+    provider: "faiss"
+    metric: "cosine"
+  reranker:
+    provider: "simple"
+
+defaults:
+  chunk:
+    strategy: "fixed"
+    size: 400
+    overlap: 50
+  retrieval:
+    mode: "hybrid"
+    top_k: 5
+    rerank: false
+    hybrid_alpha: 0.5
+  answer:
+    mode: "extractive"

@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+data/*.db
+data/index/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.out.log
+*.err.log
